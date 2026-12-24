@@ -19,8 +19,8 @@
   ],
   
   "vars": {
-    "NEXT_PUBLIC_APP_URL": "https://timeseal.online"
+    "NEXT_PUBLIC_APP_URL": "https://timeseal.teycir-932.workers.dev"
   },
   
-  "workers_dev": false
+  "workers_dev": true
 }

@@ -1,6 +1,6 @@
 {
   "name": "timeseal",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "type": "module",
   "private": true,
   "description": "Cryptographically enforced time-locked vault system with Dead Man's Switch, ephemeral messages, and zero-trust architecture",
@@ -25,7 +25,7 @@
     "type": "git",
     "url": "https://github.com/Teycir/TimeSeal.git"
   },
-  "homepage": "https://timeseal.online",
+  "homepage": "https://timeseal.teycir-932.workers.dev",
   "bugs": {
     "url": "https://github.com/Teycir/TimeSeal/issues"
   },
