@@ -10,6 +10,8 @@ export enum ErrorCode {
   STORAGE_ERROR = "STORAGE_ERROR",
   DATABASE_ERROR = "DATABASE_ERROR",
   INTERNAL_ERROR = "INTERNAL_ERROR",
+  TURNSTILE_REQUIRED = "TURNSTILE_REQUIRED",
+  TURNSTILE_INVALID = "TURNSTILE_INVALID",
 }
 
 export interface AppError {
@@ -83,6 +85,18 @@ export const ErrorMessages: Record<ErrorCode, AppError> = {
     userMessage: "An unexpected error occurred. Please try again.",
     statusCode: 500,
   },
+  [ErrorCode.TURNSTILE_REQUIRED]: {
+    code: ErrorCode.TURNSTILE_REQUIRED,
+    message: "Turnstile verification required",
+    userMessage: "Please complete the security check to continue.",
+    statusCode: 403,
+  },
+  [ErrorCode.TURNSTILE_INVALID]: {
+    code: ErrorCode.TURNSTILE_INVALID,
+    message: "Turnstile verification failed",
+    userMessage: "Security verification failed. Please refresh and try again.",
+    statusCode: 403,
+  },
 };
 
 export function createErrorResponse(
@@ -118,6 +132,9 @@ export function handleError(error: unknown): Response {
     }
     if (error.message.includes("decrypt")) {
       return createErrorResponse(ErrorCode.DECRYPTION_FAILED, isDev ? error.message : undefined);
+    }
+    if (error.message.includes("Invalid pulse token")) {
+      return createErrorResponse(ErrorCode.INVALID_INPUT, isDev ? error.message : undefined);
     }
     if (error.message.includes("Replay attack") || error.message.includes("already processed")) {
       return createErrorResponse(ErrorCode.INVALID_INPUT, error.message);
