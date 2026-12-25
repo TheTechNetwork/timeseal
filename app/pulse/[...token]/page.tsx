@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 import { BackgroundBeams } from "@/app/components/ui/background-beams";
 import { Card } from "@/app/components/Card";
 import { Button } from "@/app/components/Button";
@@ -14,8 +15,11 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import Link from "next/link";
 
-export default function PulsePage({ params }: { params: { token: string } }) {
+export default function PulsePage() {
+  const navParams = useParams();
+  const router = useRouter();
   const [status, setStatus] = useState<
     "loading" | "confirm" | "success" | "error"
   >("loading");
@@ -33,7 +37,9 @@ export default function PulsePage({ params }: { params: { token: string } }) {
   useEffect(() => {
     const fetchSealInfo = async () => {
       try {
-        const token = decodeURIComponent(params.token);
+        const tokenParam = navParams?.token;
+        const rawToken = Array.isArray(tokenParam) ? tokenParam.join("/") : (tokenParam || "");
+        const token = decodeURIComponent(rawToken);
         setCurrentToken(token);
 
         const parts = token.split(":");
@@ -51,6 +57,10 @@ export default function PulsePage({ params }: { params: { token: string } }) {
           setStatus("error");
           if (res.status === 404) {
             setMessage("This seal has been deleted or never existed.");
+          } else if (res.status === 429) {
+            setMessage("Too many requests. Please wait a minute and reload this page.");
+          } else if (res.status >= 500) {
+            setMessage("Temporary server error. Please try again in a moment.");
           } else {
             setMessage("Invalid pulse link or seal not found");
           }
@@ -91,7 +101,7 @@ export default function PulsePage({ params }: { params: { token: string } }) {
     };
 
     fetchSealInfo();
-  }, [params.token]);
+  }, [navParams?.token]);
 
   const handleAction = async (action: "renew" | "unlock" | "delete") => {
     setIsUpdating(true);
@@ -317,19 +327,19 @@ export default function PulsePage({ params }: { params: { token: string } }) {
             </Button>
             <div className="flex gap-3 mb-2">
               <Button
-                onClick={() => window.location.href = "/"}
+                onClick={() => router.push("/")}
                 variant="primary"
                 className="w-full"
               >
                 CREATE NEW SEAL
               </Button>
             </div>
-            <a
+            <Link
               href="/"
               className="text-neon-green/50 text-sm hover:text-neon-green/70"
             >
               Cancel
-            </a>
+            </Link>
           </>
         )}
 
@@ -355,7 +365,7 @@ export default function PulsePage({ params }: { params: { token: string } }) {
               {actionType === "renew" && (
                 <Button
                   onClick={() => {
-                    globalThis.location.href = `/pulse/${encodeURIComponent(currentToken)}`;
+                    router.push(`/pulse/${encodeURIComponent(currentToken)}`);
                   }}
                   className="flex-1"
                 >
@@ -363,12 +373,12 @@ export default function PulsePage({ params }: { params: { token: string } }) {
                 </Button>
               )}
               {actionType !== "delete" && (
-                <Button onClick={() => window.location.href = "/"} className="flex-1">
+                <Button onClick={() => router.push("/")} className="flex-1">
                   RETURN HOME
                 </Button>
               )}
               {actionType === "delete" && (
-                <Button onClick={() => window.location.href = "/"} className="w-full">
+                <Button onClick={() => router.push("/")} className="w-full">
                   RETURN HOME
                 </Button>
               )}
@@ -406,7 +416,7 @@ export default function PulsePage({ params }: { params: { token: string } }) {
               >
                 TRY AGAIN
               </Button>
-              <Button onClick={() => window.location.href = "/"} className="flex-1">
+              <Button onClick={() => router.push("/")} className="flex-1">
                 RETURN HOME
               </Button>
             </div>

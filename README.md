@@ -1,23 +1,3 @@
-<!-- donation:eth:start -->
-<div align="center">
-
-## Support Development
-
-If this project helps your work, support ongoing maintenance and new features.
-
-**ETH Donation Wallet**  
-`0x11282eE5726B3370c8B480e321b3B2aA13686582`
-
-<a href="https://etherscan.io/address/0x11282eE5726B3370c8B480e321b3B2aA13686582">
-  <img src="publiceth.svg" alt="Ethereum donation QR code" width="220" />
-</a>
-
-_Scan the QR code or copy the wallet address above._
-
-</div>
-<!-- donation:eth:end -->
-
-
 <div align="center">
 
 ![License](https://img.shields.io/badge/license-BSL-neon_green?style=for-the-badge)
@@ -25,7 +5,7 @@ _Scan the QR code or copy the wallet address above._
 ![Storage](https://img.shields.io/badge/Storage-D1_Database-neon_green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Operational-neon_green?style=for-the-badge)
 
-<a href="https://timeseal.online">
+<a href="https://timeseal.teycir-932.workers.dev">
   <img src="public/timeseal_ascii.svg" alt="Time-Seal Animation">
 </a>
 
@@ -41,9 +21,12 @@ _Scan the QR code or copy the wallet address above._
 
 ### _"If I go silent, this speaks for me."_
 
-[Create a Seal](https://timeseal.online) · [View Architecture](#-architecture) · [Report Bug](https://github.com/teycir/timeseal/issues)
+[Create a Seal](https://timeseal.teycir-932.workers.dev) · [View Architecture](#-architecture) · [Report Bug](https://github.com/teycir/timeseal/issues)
 
 </div>
+
+> [!IMPORTANT]
+> **New address:** TimeSeal moved from `timeseal.online` (domain expiring) to the free Cloudflare Workers URL — **https://timeseal.teycir-932.workers.dev**. Update bookmarks and shared links.
 
 ---
 
@@ -624,7 +607,7 @@ Receipts contain HMAC-SHA256 signatures:
 2. Use `/api/verify-receipt` endpoint:
 
 ```bash
-curl -X POST https://timeseal.online/api/verify-receipt \
+curl -X POST https://timeseal.teycir-932.workers.dev/api/verify-receipt \
   -H "Content-Type: application/json" \
   -d @receipt.json
 ```
@@ -685,23 +668,23 @@ See [SELF-HOSTING.md](docs/deployment/SELF-HOSTING.md) for complete guide.
 
    ```
    Stage 3 (Final): Create seal with final content
-   → Get vault link: https://timeseal.online/vault/xyz789#keyC
+   → Get vault link: https://timeseal.teycir-932.workers.dev/vault/xyz789#keyC
 
    Stage 2 (Middle): Create seal with:
-   - Content: "Stage 2 complete. Next: https://timeseal.online/vault/xyz789#keyC"
+   - Content: "Stage 2 complete. Next: https://timeseal.teycir-932.workers.dev/vault/xyz789#keyC"
    - Unlock time: 7 days from now
-   → Get vault link: https://timeseal.online/vault/abc456#keyB
+   → Get vault link: https://timeseal.teycir-932.workers.dev/vault/abc456#keyB
 
    Stage 1 (First): Create seal with:
-   - Content: "Stage 1 complete. Next: https://timeseal.online/vault/abc456#keyB"
+   - Content: "Stage 1 complete. Next: https://timeseal.teycir-932.workers.dev/vault/abc456#keyB"
    - Unlock time: Today (immediate)
-   → Get vault link: https://timeseal.online/vault/def123#keyA
+   → Get vault link: https://timeseal.teycir-932.workers.dev/vault/def123#keyA
    ```
 
 2. **Share only the first vault link** with recipients:
 
    ```
-   https://timeseal.online/vault/def123#keyA
+   https://timeseal.teycir-932.workers.dev/vault/def123#keyA
    ```
 
 3. **Recipients experience the chain**:
@@ -955,7 +938,7 @@ Open [http://localhost:3000](http://localhost:3000) to create your first seal.
 
 ### 🔐 Production Deployment
 
-The app is deployed at **[https://timeseal.online](https://timeseal.online)**
+The app is deployed at **[https://timeseal.teycir-932.workers.dev](https://timeseal.teycir-932.workers.dev)** (free Cloudflare Workers URL; `timeseal.online` is retired as the custom domain expires).
 
 ```bash
 # Deploy to Cloudflare Workers
@@ -964,6 +947,10 @@ npm run deploy
 # Set production secrets
 openssl rand -base64 32  # Generate key
 wrangler secret put MASTER_ENCRYPTION_KEY
+# Set the Cloudflare Turnstile secret (get it from dash.cloudflare.com → Turnstile)
+# NEVER put TURNSTILE_SECRET_KEY in .env.production — it is a server-side secret.
+# Only the public NEXT_PUBLIC_TURNSTILE_SITE_KEY lives in .env.production.
+wrangler secret put TURNSTILE_SECRET_KEY
 ```
 
 ---

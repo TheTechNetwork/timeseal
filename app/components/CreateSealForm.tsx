@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
 import { useDropzone } from "react-dropzone";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
@@ -167,7 +167,7 @@ const TEMPLATES: Template[] = [
   },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -178,14 +178,14 @@ const containerVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 20 },
   show: {
     opacity: 1,
     y: 0,
     transition: {
       duration: 0.5,
-      ease: [0.25, 0.1, 0.25, 1]
+      ease: [0.25, 0.1, 0.25, 1] as [number, number, number, number]
     }
   },
 };
@@ -628,16 +628,15 @@ export function CreateSealForm({
   return (
     <motion.div
       key="form"
-      layoutId="main-card"
       variants={containerVariants}
       initial="hidden"
       animate="show"
       exit={{ opacity: 0, x: 20, filter: "blur(10px)" }}
       className="space-y-4"
     >
-      <motion.div variants={itemVariants} layoutId="header" className="text-center">
+      <motion.div variants={itemVariants} className="text-center">
         <SecurityFeaturesBanner />
-        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold glow-text pulse-glow mb-4 px-2">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold glow-text mb-4 px-2">
           <DecryptedText
             text="TIME-SEAL"
             animateOn="view"
@@ -986,7 +985,7 @@ export function CreateSealForm({
                         timeIntervals={15}
                         dateFormat="MMMM d, yyyy h:mm aa"
                         minDate={new Date()}
-                        maxDate={new Date(Date.now() + 30 * 24 * 60 * 60 * 1000)}
+                        maxDate={new Date(+new Date() + 30 * 24 * 60 * 60 * 1000)}
                         className="cyber-input w-full pr-12"
                         calendarClassName="cyber-calendar"
                         wrapperClassName="w-full"
