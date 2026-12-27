@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { Card } from "./Card";
 import { Button } from "./Button";
 import { Input } from "./Input";
-import { Download, Twitter, Linkedin } from "lucide-react";
+import { Download } from "lucide-react";
 import { RedditIcon } from "./icons/RedditIcon";
 
 interface Receipt {

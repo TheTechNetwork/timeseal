@@ -89,7 +89,7 @@ export const BackgroundBeams = React.memo(function BackgroundBeams({ className }
       </svg>
 
       {/* Radial gradient container for a "glow" effect in the center */}
-      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-neon-green/5 to-transparent blur-3xl opacity-20 pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-r from-transparent via-neon-green/5 to-transparent blur-3xl opacity-20 pointer-events-none" />
     </div>
   );
 });

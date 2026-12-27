@@ -398,10 +398,10 @@ function VaultPageClient({ id }: { id: string }) {
           >
             <Card className="p-4 sm:p-6 md:p-8 mb-8 relative group">
               <div className="absolute top-4 right-4 opacity-50 group-hover:opacity-100 transition-opacity z-10">
-                <span className="text-xs font-mono text-neon-green border border-neon-green/30 px-2 py-1 rounded bg-dark-bg/90 backdrop-blur-sm">DECRYPTED</span>
+                <span className="text-xs font-mono text-neon-green border border-neon-green/30 px-2 py-1 rounded bg-dark-bg/90 backdrop-blur-xs">DECRYPTED</span>
               </div>
               <div
-                className="whitespace-pre-wrap text-sm leading-relaxed break-words font-mono text-neon-green/90 select-text cursor-text pr-24"
+                className="whitespace-pre-wrap text-sm leading-relaxed wrap-break-word font-mono text-neon-green/90 select-text cursor-text pr-24"
                 style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}
               >
                 {decryptedContent}
@@ -464,7 +464,7 @@ function VaultPageClient({ id }: { id: string }) {
             transition={{ delay: 1.7 }}
             className="text-center"
           >
-            <Link href="/" className="cyber-button text-sm sm:text-base md:text-lg px-4 sm:px-6 md:px-8 py-3 sm:py-4">
+            <Link href="/" className="cyber-button text-sm sm:text-base! md:text-lg! px-4 sm:px-6! md:px-8! py-3 sm:py-4!">
               CREATE YOUR OWN TIME-SEAL
             </Link>
           </motion.div>
@@ -480,7 +480,7 @@ function VaultPageClient({ id }: { id: string }) {
 
       <motion.a
         href="/dashboard"
-        className="absolute top-4 left-4 z-10 px-3 py-2 bg-dark-bg/80 backdrop-blur-sm border-2 border-neon-green/30 rounded-xl hover:border-neon-green transition-all touch-manipulation"
+        className="absolute top-4 left-4 z-10 px-3 py-2 bg-dark-bg/80 backdrop-blur-xs border-2 border-neon-green/30 rounded-xl hover:border-neon-green transition-all touch-manipulation"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -532,7 +532,7 @@ function VaultPageClient({ id }: { id: string }) {
           <div className="text-sm font-bold mb-3 text-neon-green/80 uppercase tracking-widest border-b border-neon-green/20 pb-2">
             Protocol Unlock Time
           </div>
-          <div className="text-lg sm:text-xl font-bold mb-4 text-white font-mono break-words">
+          <div className="text-lg sm:text-xl font-bold mb-4 text-white font-mono wrap-break-word">
             {new Date(status.unlockTime).toLocaleString()}
           </div>
 
@@ -550,7 +550,7 @@ function VaultPageClient({ id }: { id: string }) {
               </div>
               <div className="w-full bg-black/50 rounded-full h-2 overflow-hidden border border-neon-green/20">
                 <motion.div
-                  className="h-full bg-gradient-to-r from-neon-green/50 to-neon-green rounded-full"
+                  className="h-full bg-linear-to-r from-neon-green/50 to-neon-green rounded-full"
                   initial={{ width: 0 }}
                   animate={{ width: `${calculateProgress()}%` }}
                   transition={{ duration: 0.5 }}

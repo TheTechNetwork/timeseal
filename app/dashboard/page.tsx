@@ -269,9 +269,9 @@ ${seal.type === "ephemeral" ? `- Ephemeral seals delete automatically after ${se
                   <div className="flex-1 min-w-0 w-full">
                     <div className="flex items-center gap-2 mb-2">
                       {seal.type === "deadman" ? (
-                        <Shield className="w-4 h-4 text-yellow-500 flex-shrink-0" />
+                        <Shield className="w-4 h-4 text-yellow-500 shrink-0" />
                       ) : (
-                        <Clock className="w-4 h-4 text-neon-green flex-shrink-0" />
+                        <Clock className="w-4 h-4 text-neon-green shrink-0" />
                       )}
                       <span className="text-xs font-mono text-neon-green/50">
                         {getSealTypeDisplay(seal)}
@@ -374,7 +374,7 @@ ${seal.type === "ephemeral" ? `- Ephemeral seals delete automatically after ${se
         href="https://github.com/teycir/timeseal#readme"
         target="_blank"
         rel="noopener noreferrer"
-        className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-2 bg-dark-bg/80 backdrop-blur-sm border-2 border-neon-green/30 rounded-xl hover:border-neon-green transition-all group"
+        className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-2 bg-dark-bg/80 backdrop-blur-xs border-2 border-neon-green/30 rounded-xl hover:border-neon-green transition-all group"
         whileHover={{
           scale: 1.05,
           boxShadow: "0 0 20px rgba(0, 255, 65, 0.3)",
@@ -398,7 +398,7 @@ ${seal.type === "ephemeral" ? `- Ephemeral seals delete automatically after ${se
       <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
         <motion.a
           href="/"
-          className="flex items-center justify-center gap-2 px-3 py-2 bg-dark-bg/80 backdrop-blur-sm border-2 border-neon-green/30 rounded-xl hover:border-neon-green transition-all group"
+          className="flex items-center justify-center gap-2 px-3 py-2 bg-dark-bg/80 backdrop-blur-xs border-2 border-neon-green/30 rounded-xl hover:border-neon-green transition-all group"
           whileHover={{
             scale: 1.05,
             boxShadow: "0 0 20px rgba(0, 255, 65, 0.3)",
@@ -452,7 +452,7 @@ ${seal.type === "ephemeral" ? `- Ephemeral seals delete automatically after ${se
       </div>
 
       {burnConfirm && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-xs flex items-center justify-center z-50 p-4">
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}

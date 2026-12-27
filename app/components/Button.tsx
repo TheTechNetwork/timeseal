@@ -100,7 +100,7 @@ export function Button({
     >
       {!props.disabled && variant === "primary" && (
         <motion.div
-          className="absolute inset-0 bg-gradient-to-r from-transparent via-neon-green/20 to-transparent"
+          className="absolute inset-0 bg-linear-to-r from-transparent via-neon-green/20 to-transparent"
           initial={{ x: "-100%" }}
           whileHover={{
             x: "100%",

@@ -28,7 +28,7 @@ export function CommandPalette() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-9999 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div
         className="w-full max-w-lg cyber-card animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
@@ -41,7 +41,7 @@ export function CommandPalette() {
             <Command.Input
               autoFocus
               placeholder="Type a command or search..."
-              className="flex h-11 w-full rounded-xl bg-transparent py-3 text-sm outline-none placeholder:text-neon-green/40 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-11 w-full rounded-xl bg-transparent py-3 text-sm outline-hidden placeholder:text-neon-green/40 disabled:cursor-not-allowed disabled:opacity-50"
             />
           </div>
 
@@ -117,7 +117,7 @@ function CommandItem({
   return (
     <Command.Item
       onSelect={onSelect}
-      className="relative flex cursor-pointer select-none items-center rounded-xl px-2 py-2.5 text-sm outline-none data-[selected=true]:bg-neon-green/10 data-[selected=true]:text-neon-green transition-colors"
+      className="relative flex cursor-pointer select-none items-center rounded-xl px-2 py-2.5 text-sm outline-hidden data-[selected=true]:bg-neon-green/10 data-[selected=true]:text-neon-green transition-colors"
     >
       {children}
     </Command.Item>

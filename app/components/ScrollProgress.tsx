@@ -12,7 +12,7 @@ export function ScrollProgress() {
 
   return (
     <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-neon-green origin-left z-[100]"
+      className="fixed top-0 left-0 right-0 h-1 bg-neon-green origin-left z-100"
       style={{
         scaleX,
         boxShadow: '0 0 10px rgba(0, 255, 65, 0.8), 0 0 20px rgba(0, 255, 65, 0.4)'

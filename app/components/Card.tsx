@@ -37,7 +37,7 @@ export function Card({ children, className = "", title }: Readonly<CardProps>) {
       className={`cyber-card p-6 group relative ${className}`}
     >
       <motion.div
-        className="pointer-events-none absolute -inset-px rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-px mb-0! rounded-xl opacity-0 transition duration-300 group-hover:opacity-100"
         style={{
           background: useMotionTemplate`
             radial-gradient(
