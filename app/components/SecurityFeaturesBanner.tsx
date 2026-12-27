@@ -158,7 +158,7 @@ export const SecurityFeaturesBanner = memo(function SecurityFeaturesBanner() {
   }, [canvasSupported, index]);
 
   return (
-    <div className="relative min-h-[2rem] sm:min-h-[2.5rem] flex items-center justify-center overflow-hidden mb-2 sm:mb-4 px-2">
+    <div className="relative min-h-8 sm:min-h-10 flex items-center justify-center overflow-hidden mb-2 sm:mb-4 px-2">
       {canvasSupported && (
         <canvas
           ref={canvasRef}

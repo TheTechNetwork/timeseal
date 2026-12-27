@@ -9,7 +9,7 @@ interface EncryptionProgressProps {
 
 export function EncryptionProgress({ progress }: EncryptionProgressProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark-bg/95 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-dark-bg/95 backdrop-blur-xs">
       <div className="max-w-md w-full mx-4 space-y-6">
         <motion.div
           initial={{ scale: 0, rotate: -180 }}
@@ -26,7 +26,7 @@ export function EncryptionProgress({ progress }: EncryptionProgressProps) {
           </div>
           <div className="h-2 bg-dark-bg border border-neon-green/30 rounded-full overflow-hidden">
             <motion.div
-              className="h-full bg-gradient-to-r from-neon-green/50 to-neon-green relative"
+              className="h-full bg-linear-to-r from-neon-green/50 to-neon-green relative"
               initial={{ width: 0 }}
               animate={{ width: `${progress}%` }}
               transition={{ duration: 0.3 }}

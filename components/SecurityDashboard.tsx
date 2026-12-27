@@ -15,7 +15,7 @@ export function SecurityDashboard() {
   return (
     <div className="fixed bottom-4 right-4 max-w-sm bg-dark-bg border-2 border-yellow-500/50 rounded-lg p-4 shadow-2xl z-50 animate-pulse">
       <div className="flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-yellow-500 flex-shrink-0 mt-0.5" />
+        <AlertTriangle className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
         <div className="flex-1">
           <h3 className="text-sm font-bold text-yellow-500 mb-2">SECURITY WARNING</h3>
           {warnings.map((w, i) => (

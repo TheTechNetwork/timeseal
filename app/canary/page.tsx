@@ -103,7 +103,7 @@ export default function CanaryPage() {
               { text: 'No backdoors or compromises known', tip: 'No security breaches detected' }
             ].map((item, i) => (
               <div key={i} className="flex items-start gap-3 group">
-                <CheckCircle className="w-5 h-5 text-neon-green flex-shrink-0 mt-0.5" />
+                <CheckCircle className="w-5 h-5 text-neon-green shrink-0 mt-0.5" />
                 <div className="flex-1">
                   <span className="text-neon-green/80 block">{item.text}</span>
                   <span className="text-xs text-neon-green/40 block mt-1 opacity-0 group-hover:opacity-100 transition-opacity">{item.tip}</span>
@@ -116,7 +116,7 @@ export default function CanaryPage() {
         {/* Info */}
         <div className="cyber-card p-6 bg-dark-bg/50 mb-6">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 text-neon-green/60 flex-shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-neon-green/60 shrink-0 mt-0.5" />
             <div className="text-sm text-neon-green/60 space-y-2">
               <p><strong className="text-neon-green">What is a Warrant Canary?</strong> A warrant canary is a method to inform users that a service has NOT received secret government requests (warrants, subpoenas, gag orders). If the canary disappears or stops updating, it signals potential compromise.</p>
               <p><strong className="text-neon-green">How this works:</strong> This page is automatically generated on every visit with the current date. No manual updates needed. If you can see this page with today&apos;s date, TimeSeal infrastructure is operational and uncompromised.</p>

@@ -2,7 +2,7 @@ import { Heart, Lock } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="relative bottom-0 left-0 right-0 p-4 bg-dark-bg/90 backdrop-blur-sm border-t border-neon-green/10 mt-16">
+    <footer className="relative bottom-0 left-0 right-0 p-4 bg-dark-bg/90 backdrop-blur-xs border-t border-neon-green/10 mt-16">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neon-green/50 font-mono px-2">
         <div className="flex items-center gap-2 flex-wrap justify-center text-center">
           <span className="text-neon-green/70 flex items-center gap-1 flex-wrap justify-center">

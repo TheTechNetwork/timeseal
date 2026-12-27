@@ -263,7 +263,7 @@ export default function PulsePage() {
                       const max = pulseUnit === "minutes" ? 60 : 30;
                       setPulseInterval(Math.max(min, Math.min(max, val)));
                     }}
-                    className="w-24 bg-black/50 border-2 border-neon-green/30 rounded-xl px-4 py-3 text-neon-green font-mono text-center text-xl focus:outline-none focus:border-neon-green transition-colors"
+                    className="w-24 bg-black/50 border-2 border-neon-green/30 rounded-xl px-4 py-3 text-neon-green font-mono text-center text-xl focus:outline-hidden focus:border-neon-green transition-colors"
                   />
                   <select
                     value={pulseUnit}
@@ -275,7 +275,7 @@ export default function PulsePage() {
                       if (newUnit === "days" && pulseInterval > 30)
                         setPulseInterval(30);
                     }}
-                    className="flex-1 bg-black/50 border-2 border-neon-green/30 rounded-xl px-4 py-3 text-neon-green font-mono focus:outline-none focus:border-neon-green transition-colors [&>option]:bg-black [&>option]:text-neon-green"
+                    className="flex-1 bg-black/50 border-2 border-neon-green/30 rounded-xl px-4 py-3 text-neon-green font-mono focus:outline-hidden focus:border-neon-green transition-colors [&>option]:bg-black [&>option]:text-neon-green"
                   >
                     <option value="minutes">Minutes</option>
                     <option value="days">Days</option>

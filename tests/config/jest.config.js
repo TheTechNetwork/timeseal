@@ -31,9 +31,7 @@ const config = {
   forceExit: true,
   detectOpenHandles: false,
   transform: {
-    '^.+\\.tsx?$': ['ts-jest', {
-      isolatedModules: true,
-    }],
+    '^.+\\.tsx?$': 'ts-jest',
   },
 };
 
