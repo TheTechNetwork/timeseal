@@ -102,7 +102,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "autocannon": "^9.0.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.0.0",
     "eslint-config-next": "16.5.3",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
